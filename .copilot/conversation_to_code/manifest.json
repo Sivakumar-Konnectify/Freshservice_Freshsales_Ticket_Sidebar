@@ -1,0 +1,33 @@
+{
+  "platform-version": "3.0",
+  "supported_products": [
+    "freshdesk",
+    "freshservice"
+  ],
+  "modules": {
+    "common": {
+      "events": {
+        "onAppInstall": {
+          "handler": "onAppInstallHandler"
+        },
+        "onAppUninstall": {
+          "handler": "onAppUninstallHandler"
+        }
+      },
+      "requests": {
+        "getAllContactsFromSales": {}
+      }
+    },
+    "ticket_sidebar": {
+      "url": "index.html",
+      "icon": "./styles/images/logo.svg"
+    }
+  },
+  "engines": {
+    "node": "18.16.0",
+    "fdk": "9.8.2"
+  },
+  "app": {
+    "tracking_id": "jqzpsyvdsmhqt6aqx47f"
+  }
+}

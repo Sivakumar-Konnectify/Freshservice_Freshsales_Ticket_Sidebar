@@ -1,0 +1,142 @@
+{
+    "getAllContactsFromSales": { 
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= context.domain %>",
+      "path": "/crm/sales/api/settings/contacts/fields",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= context.apikey %>"
+      }
+    }
+  },
+
+  "getContactFields": { 
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= context.domain %>",
+      "path": "/crm/sales/api/settings/contacts/fields",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= context.apikey %>"
+      }
+    }
+  },
+
+  "getDealsFields": { 
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= context.domain %>",
+      "path": "/crm/sales/api/settings/deals/fields",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= context.apikey %>"
+      }
+    }
+  },
+
+  "getAccountsFields": { 
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= context.domain %>",
+      "path": "/crm/sales/api/settings/sales_accounts/fields",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= context.apikey %>"
+      }
+    }
+  },
+
+  "searchContactInSales": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= iparam.salesDomain %>",
+      "path": "/crm/sales/api/search",
+      "query": {
+        "include": "contact",
+        "per_page": 100,
+        "q": "<%= context.queryValue %>"
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= iparam.salesApikey %>"
+      }
+    }
+  },
+
+  "getContactAndDeals": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= iparam.salesDomain %>",
+      "path": "/crm/sales/api/contacts/<%= context.contactId %>",
+      "query": {
+        "include": "<%= context.include %>"
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= iparam.salesApikey %>"
+      }
+    }
+  },
+
+  "getAccountDetails": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= iparam.salesDomain %>",
+      "path": "/crm/sales/api/sales_accounts/<%= context.accountId %>",
+      "query": {
+        "include": "<%= context.include %>"
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= iparam.salesApikey %>"
+      }
+    }
+  },
+
+  "getContactFieldsTS": { 
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= iparam.salesDomain %>",
+      "path": "/crm/sales/api/settings/contacts/fields",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= iparam.salesApikey %>"
+      }
+    }
+  },
+
+  "getDealsFieldsTS": { 
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= iparam.salesDomain %>",
+      "path": "/crm/sales/api/settings/deals/fields",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= iparam.salesApikey %>"
+      }
+    }
+  },
+
+  "getAccountsFieldsTS": { 
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= iparam.salesDomain %>",
+      "path": "/crm/sales/api/settings/sales_accounts/fields",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Token token=<%= iparam.salesApikey %>"
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshsales Freshservice Integration</title>
+    <!-- crayons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@freshworks/crayons@v4/css/crayons-min.css" />
+    <!-- Toastify -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+    <!-- iparams stylesheet -->
+    <link rel="stylesheet" href="./assets/style/iparams.css" />
+    <!-- freshworks app client -->
+    <script src="{{{appclient}}}"></script>
+</head>
+<body>
+
+    <!-- toast -->
+    <fw-toast id="toast-msg" position="top-right"></fw-toast>
+
+    <!-- tabs -->
+    <fw-tabs id="tabs">
+        <fw-tab slot="tab" panel="freshsales" id="freshservice-tab">Freshsales</fw-tab>
+        <fw-tab slot="tab" panel="config" id="superops-tab">Configuration</fw-tab>
+       
+        <!-- freshsales credentials tab -->
+        <fw-tab-panel name="freshsales">
+            <div class="tab-area">
+                <!-- freshsales domain -->
+                <fw-input label="Domain" icon-left="portal" hint-text="Please enter your Freshsales domain"
+                    name="domain" warning-text="Domain field should not be empty" type="email"
+                    --fw-font-family="'Open Sans', 'Helvetica Neue', sans-serif"
+                    placeholder="https://domain.myfreshworks.com" required clear-input id="sales-domain"
+                     >
+                </fw-input> <br/>
+
+                <!-- freshsales apikey -->
+                <div id="sales-apikey-container">
+                    <fw-input label="API Key" icon-left="password" hint-text="Please enter your Freshsales API key"
+                        error-text="API key field should not be empty" type="password" name="apikey"
+                        placeholder="*************" required clear-input id="sales-apikey">
+                        <fw-icon name="hidden" slot="input-suffix" id="sales-apikey-icon" class="password-icon"></fw-icon>
+                    </fw-input> <br />
+                    <a href="https://support.freshsales.io/support/solutions/articles/220099-how-to-find-my-api-key-"
+                        target="_blank" class="links">
+                        Where can i find the API key ?
+                    </a>
+                </div> <br />
+
+                <!-- freshsales validation button -->
+                <fw-button id="sales-validate-btn">Validate</fw-button>
+            </div>
+
+        </fw-tab-panel>
+
+        <!-- fershservice credentials tab -->
+        <fw-tab-panel name="config">
+            <div class="tab-area">
+                <!-- Description -->
+                <p class="config-description">
+                    Select the modules to display in the ticket sidebar, and then choose the fields you want to show for each selected module.
+                </p>
+ 
+                <!-- Contact entity section -->
+                <div class="entity-section" id="contact-section">
+                    <!-- id="entity-row-contact" is used by injectToggleButton() in iparams.js -->
+                    <div class="entity-row" id="entity-row-contact">
+                        <fw-checkbox id="entity-contact">Contact</fw-checkbox>
+                    </div>
+                    <div class="fields-loader" id="contact-loader">Loading contact fields…</div>
+                    <div class="fields-error" id="contact-error">Failed to load contact fields.</div>
+                    <div class="fields-container" id="contact-fields-container"></div>
+                </div>
+ 
+                <!-- Deal entity section -->
+                <div class="entity-section" id="deal-section">
+                    <!-- id="entity-row-deal" is used by injectToggleButton() in iparams.js -->
+                    <div class="entity-row" id="entity-row-deal">
+                        <fw-checkbox id="entity-deal">Deal</fw-checkbox>
+                    </div>
+                    <div class="fields-loader" id="deal-loader">Loading deal fields…</div>
+                    <div class="fields-error" id="deal-error">Failed to load deal fields.</div>
+                    <div class="fields-container" id="deal-fields-container"></div>
+                </div>
+ 
+                <!-- Account entity section -->
+                <div class="entity-section" id="account-section">
+                    <!-- id="entity-row-account" is used by injectToggleButton() in iparams.js -->
+                    <div class="entity-row" id="entity-row-account">
+                        <fw-checkbox id="entity-account">Account</fw-checkbox>
+                    </div>
+                    <div class="fields-loader" id="account-loader">Loading account fields…</div>
+                    <div class="fields-error" id="account-error">Failed to load account fields.</div>
+                    <div class="fields-container" id="account-fields-container"></div>
+                </div>
+ 
+                <!-- Save button -->
+                <div class="config-actions">
+                    <fw-button id="save-config-btn">Save Configuration</fw-button>
+                </div>
+            </div>
+
+        </fw-tab-panel>
+
+    </fw-tabs>
+    
+    <!-- crayons -->
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/@freshworks/crayons@v4/dist/crayons/crayons.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@freshworks/crayons@v4/dist/crayons/crayons.js"></script>
+    <!-- iparams js file  -->
+    <script src="./assets/scripts/iparams.js"></script>     
+</body>
+</html>

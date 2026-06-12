@@ -1,0 +1,206 @@
+
+.tab-area {
+  background-color: #f9fafb;
+  min-height: 400px;
+  padding: 24px;
+}
+
+fw-input{
+  width:40%;
+}
+
+.links{
+  text-decoration: none; 
+  font-size: 12px;
+  color: rgb(44, 92, 197);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* 
+.config-description {
+    font-size: 13px;
+    color: #6b778c;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    font-family: 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+.entity-section {
+    margin-bottom: 8px;
+}
+
+.entity-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+
+.fields-container {
+    display: none;
+    margin-left: 24px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: #f4f5f7;
+    border-radius: 4px;
+    border-left: 3px solid #2c5cc5;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px 16px;
+}
+
+.fields-container.visible {
+    display: grid;
+}
+
+
+.fields-loader {
+    display: none;
+    font-size: 12px;
+    font-family: 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #6b778c;
+    padding: 4px 0 4px 24px;
+}
+
+.fields-loader.visible {
+    display: block;
+}
+
+
+.fields-error {
+    display: none;
+    font-size: 12px;
+    font-family: 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #c82124;
+    padding: 4px 0 4px 24px;
+}
+
+.fields-error.visible {
+    display: block;
+}
+
+
+.config-actions {
+    margin-top: 20px;
+}  */
+  /* ─────────────────────────────────────────────
+   Config tab — description text
+───────────────────────────────────────────── */
+.config-description {
+    font-size: 13px;
+    color: #6b778c;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    font-family: 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* ─────────────────────────────────────────────
+   Entity section — wrapper spacing
+───────────────────────────────────────────── */
+.entity-section {
+    margin-bottom: 8px;
+}
+
+/* ─────────────────────────────────────────────
+   Entity row — checkbox + optional toggle button
+───────────────────────────────────────────── */
+.entity-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   Field list toggle button
+   Injected by JS only when ENABLE_FIELD_TOGGLE = true.
+   Chevron rotates 180° when the list is collapsed.
+───────────────────────────────────────────── */
+.field-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #cfd7df;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    color: #6b778c;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.field-toggle-btn:hover {
+    background: #ebecf0;
+    border-color: #b3bac5;
+}
+
+.field-toggle-btn fw-icon {
+    transition: transform 0.2s ease;
+    display: block;
+}
+
+/* Rotate chevron upward when list is collapsed */
+.field-toggle-btn.collapsed fw-icon {
+    transform: rotate(-90deg);
+}
+
+/* ─────────────────────────────────────────────
+   Fields container — hidden by default
+   JS adds/removes the "visible" class to show/hide
+───────────────────────────────────────────── */
+.fields-container {
+    display: none;
+    margin-left: 24px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: #f4f5f7;
+    border-radius: 4px;
+    border-left: 3px solid #2c5cc5;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px 16px;
+}
+
+.fields-container.visible {
+    display: grid;
+}
+
+/* ─────────────────────────────────────────────
+   Loader label — hidden by default
+   JS adds/removes the "visible" class
+───────────────────────────────────────────── */
+.fields-loader {
+    display: none;
+    font-size: 12px;
+    font-family: 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #6b778c;
+    padding: 4px 0 4px 24px;
+}
+
+.fields-loader.visible {
+    display: block;
+}
+
+/* ─────────────────────────────────────────────
+   Error label — hidden by default
+   JS adds/removes the "visible" class
+───────────────────────────────────────────── */
+.fields-error {
+    display: none;
+    font-size: 12px;
+    font-family: 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #c82124;
+    padding: 4px 0 4px 24px;
+}
+
+.fields-error.visible {
+    display: block;
+}
+
+/* ─────────────────────────────────────────────
+   Save button row
+───────────────────────────────────────────── */
+.config-actions {
+    margin-top: 20px;
+}
